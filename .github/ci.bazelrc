@@ -11,4 +11,4 @@ common --keep_going=yes
 test --test_summary=short
 
 # Limit resource usage (for drake).
-build --local_ram_resources=HOST_RAM*.5 --local_cpu_resources=HOST_CPUS*.5
+build --local_resources=memory=HOST_RAM*.5 --local_resources=cpu=HOST_CPUS*.5

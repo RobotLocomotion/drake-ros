@@ -4,6 +4,9 @@ load("@bazel_ros2_rules//deps/python:version.bzl", "PYTHON_EXTENSION_SUFFIX")
 load("@bazel_ros2_rules//lib:ament_index.bzl", "AmentIndex")
 load("@bazel_ros2_rules//lib:rosidl.bzl", "calculate_rosidl_capitalization")
 load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_python//python:defs.bzl", "py_library")
 load(":distro.bzl", "AVAILABLE_TYPESUPPORT_LIST", "REPOSITORY_ROOT")
 
 RosInterfaces = provider(
@@ -494,7 +497,7 @@ def rosidl_c_library(
         includes = [],
         data = [],
         deps = [],
-        cc_library_rule = native.cc_library,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds C ROS 2 interfaces.
@@ -573,7 +576,7 @@ def rosidl_cc_library(
         includes = [],
         data = [],
         deps = [],
-        cc_library_rule = native.cc_library,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds C++ ROS 2 interfaces.
@@ -645,9 +648,9 @@ def rosidl_py_library(
         data = [],
         c_deps = [],
         py_deps = [],
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
-        py_library_rule = native.py_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
+        py_library_rule = py_library,
         **kwargs):
     """
     Generates and builds Python ROS 2 interfaces, including any C extensions.
@@ -764,8 +767,8 @@ def rosidl_typesupport_fastrtps_cc_library(
         includes = [],
         data = [],
         deps = [],
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds FastRTPS C++ typesupport for ROS 2 interfaces.
@@ -839,8 +842,8 @@ def rosidl_typesupport_fastrtps_c_library(
         includes = [],
         data = [],
         deps = [],
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds FastRTPS C typesupport for ROS 2 interfaces.
@@ -915,8 +918,8 @@ def rosidl_typesupport_introspection_c_library(
         includes = [],
         data = [],
         deps = [],
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds C introspection typesupport for ROS 2 interfaces.
@@ -987,8 +990,8 @@ def rosidl_typesupport_introspection_cc_library(
         includes = [],
         data = [],
         deps = [],
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds C++ introspection typesupport for ROS 2 interfaces.
@@ -1063,7 +1066,7 @@ def rosidl_typesupport_c_library(
         includes = [],
         data = [],
         deps = [],
-        cc_binary_rule = native.cc_binary,
+        cc_binary_rule = cc_binary,
         **kwargs):
     """
     Generates and builds ROS 2 interfaces' C typesupport.
@@ -1131,7 +1134,7 @@ def rosidl_typesupport_cc_library(
         includes = [],
         data = [],
         deps = [],
-        cc_binary_rule = native.cc_binary,
+        cc_binary_rule = cc_binary,
         **kwargs):
     """
     Generates and builds ROS 2 interfaces' C++ typesupport.
@@ -1246,8 +1249,8 @@ def rosidl_cc_support(
         data,
         deps,
         group = None,
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds C++ ROS 2 interfaces.
@@ -1421,9 +1424,9 @@ def rosidl_py_support(
         data,
         deps,
         group = None,
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
-        py_library_rule = native.py_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
+        py_library_rule = py_library,
         **kwargs):
     """
     Generates and builds Python ROS 2 interfaces.
@@ -1487,8 +1490,8 @@ def rosidl_c_support(
         data,
         deps,
         group = None,
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         **kwargs):
     """
     Generates and builds C ROS 2 interfaces.
@@ -1635,9 +1638,9 @@ def rosidl_interfaces_group(
         data = [],
         deps = [],
         group = None,
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
-        py_library_rule = native.py_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
+        py_library_rule = py_library,
         **kwargs):
     """
     Generates and builds C++ and Python ROS 2 interfaces.

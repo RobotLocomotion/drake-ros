@@ -15,6 +15,9 @@ def main():
     runfiles = runfiles_api.Create()
     bin_file = runfiles.Rlocation("ros2/ros2")
     argv = [bin_file] + sys.argv[1:]
+    # Child Python processes don't inherit our sys.path; pass it on so `ros2`
+    # can import custom messages.
+    os.environ["PYTHONPATH"] = os.pathsep.join(sys.path)
     os.execv(bin_file, argv)
 
 

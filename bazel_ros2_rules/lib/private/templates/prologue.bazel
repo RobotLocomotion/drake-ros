@@ -1,6 +1,8 @@
 # -*- python -*-
 # vi: set ft=python :
 # buildifier: leave-alone
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_python//python:defs.bzl", "py_library")
 load(":common.bzl", "interfaces_filegroup", "share_filegroup")
 load(":ros_py.bzl", "ros_import_binary")
 

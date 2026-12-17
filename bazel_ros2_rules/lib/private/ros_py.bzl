@@ -13,6 +13,7 @@ load(
     "@bazel_ros2_rules//lib/dynamic_load:dload_py.bzl",
     "dload_py_shim",
 )
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
 load(
     ":common.bzl",
     "generate_file",
@@ -30,7 +31,7 @@ def ros_import_binary(
         name,
         executable,
         rmw_implementation = None,
-        py_binary_rule = native.py_binary,
+        py_binary_rule = py_binary,
         **kwargs):
     """
     Imports an existing executable by wrapping it with a Python shim that will
@@ -82,7 +83,7 @@ def ros_import_binary(
 def ros_py_binary(
         name,
         rmw_implementation = None,
-        py_binary_rule = native.py_binary,
+        py_binary_rule = py_binary,
         **kwargs):
     """
     Builds a Python binary and wraps it with a shim that will inject the
@@ -353,8 +354,8 @@ def ros_launch_test(
 def ros_py_test(
         name,
         rmw_implementation = None,
-        py_binary_rule = native.py_binary,
-        py_test_rule = native.py_test,
+        py_binary_rule = py_binary,
+        py_test_rule = py_test,
         isolate = True,
         **kwargs):
     """

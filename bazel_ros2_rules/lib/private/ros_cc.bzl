@@ -11,6 +11,8 @@ load(
     "dload_cc_reexec",
 )
 load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
 load(
     ":common.bzl",
     "incorporate_rmw_implementation",
@@ -23,8 +25,8 @@ load(
 def ros_cc_binary(
         name,
         rmw_implementation = None,
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
         shim = "reexec",
         **kwargs):
     """
@@ -169,9 +171,9 @@ def ros_cc_binary(
 def ros_cc_test(
         name,
         rmw_implementation = None,
-        cc_binary_rule = native.cc_binary,
-        cc_library_rule = native.cc_library,
-        cc_test_rule = native.cc_test,
+        cc_binary_rule = cc_binary,
+        cc_library_rule = cc_library,
+        cc_test_rule = cc_test,
         isolate = True,
         **kwargs):
     """
